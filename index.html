@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>I Codici di Leonardo • Atelier de Marta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#2c1e12,#120b06 82%);color:#f4ead5;font-family:Georgia,serif;min-height:100vh}
+.wrap{max-width:700px;margin:0 auto;padding:16px 14px 48px}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(212,175,95,.15);border:1px solid #c59b48;color:#f7d78b;padding:6px 12px;border-radius:20px;font-size:12.5px;cursor:pointer;font-family:Georgia,serif}
+.pill.on{background:#c59b48;color:#1a1008;font-weight:bold}h1{text-align:center;color:#f7d78b;font-weight:normal;font-size:24px;margin:4px 0}
+.sub{text-align:center;font-size:11.5px;color:#c9b286;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 16px}.tab{text-align:center;padding:9px 6px;border-radius:12px;border:1px solid rgba(197,155,72,.4);background:rgba(26,16,8,.75);color:#c9b286;font-size:13px;cursor:pointer}
+.tab.act{background:linear-gradient(135deg,#dfb868,#a87c2d);color:#1a1008;font-weight:bold}.card{background:rgba(32,21,12,.92);border:1px solid rgba(197,155,72,.5);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.museum{text-align:center;color:#f7d78b;font-size:13px;padding:8px;background:rgba(247,215,139,.07);border-radius:10px;margin-bottom:10px;border:1px solid rgba(197,155,72,.3)}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}@media(max-width:600px){.bilingual{grid-template-columns:1fr}}
+.col-it{background:rgba(247,215,139,.07);padding:12px;border-radius:12px;border-left:3px solid #f7d78b;line-height:1.65;font-size:15.5px;transition:transform .4s}
+.mirror{transform:scaleX(-1);direction:rtl;unicode-bidi:bidi-override}
+.col-ru{background:rgba(255,255,255,.03);padding:12px;border-radius:12px;border-left:3px solid #8fa399;line-height:1.6;font-size:14.5px;color:#e3d7c1}
+.w{color:#f7d78b;border-bottom:1px dashed #f7d78b;cursor:pointer;padding:0 2px}.btn{background:linear-gradient(135deg,#e3bd6b,#a87c2d);color:#1a1008;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer}
+.mentor{background:#160e07;border:1.5px solid #f7d78b;border-radius:14px;padding:14px;margin-top:12px}.msg-u{text-align:right;margin:8px 0}
+.msg-u span{display:inline-block;background:rgba(197,155,72,.28);border:1px solid #c59b48;padding:8px 13px;border-radius:14px;font-size:14px;color:#fff}
+.msg-b{text-align:left;margin:8px 0;background:#160e07;border:1px solid rgba(197,155,72,.55);padding:11px 14px;border-radius:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="leonardo_book.js"></script>
+<script>
+var AI_URL='https://atelier-books.'+'mrtvhtn.workers.dev',TAB=0,CH=0,MIRROR=false,SHOW_M=false;
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;}
+var CHAT=[{role:'bot',it:'Benvenuta nel mio studio, Marta ! Sono Leonardo da Vinci.',ru:'Добро пожаловать в мою мастерскую, Марта! Я Леонардо да Винчи. Спрашивай меня о моих рукописях в музеях Милана, Турина, Венеции и Мадрида, о тайнах живописи или итальянском языке!'}];
+var CHIPS=['Parlami del Codice Atlantico','Как ты писал зеркально?','Что значит Saper vedere?','Расскажи о Витрувианском человеке'];
+function speakIt(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t||'').replace(/<[^>]+>/g,'').replace(/[*#_`~]/g,''));u.lang='it-IT';var vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang.indexOf('it')!==-1;});var m=vs.filter(function(v){return /Luca|Marco|Giorgio|Cosimo|Male|Uomo/i.test(v.name);})[0]||vs[vs.length-1]||vs[0];if(m)u.voice=m;u.rate=0.85;u.pitch=0.74;window.speechSynthesis.speak(u);}
+function showWord(id){var w=WORDS[id],box=document.getElementById('wcard');if(!w||!box)return;box.style.display='block';box.innerHTML='';var top=el('div','','','display:flex;justify-content:space-between;align-items:center');top.appendChild(el('b','',w.it,'color:#f7d78b;font-size:17px'));var b=el('button','pill','🔊 Слушать по-итальянски');b.onclick=function(){speakIt(w.it);};top.appendChild(b);box.appendChild(top);box.appendChild(el('div','',w.tr,'color:#a8e6cf;font-size:13px;margin:4px 0'));box.appendChild(el('p','',w.note,'font-size:13.5px;margin:6px 0'));box.appendChild(el('div','','✨ '+w.ex,'font-size:13px;color:#dfb868;font-style:italic'));speakIt(w.it);}
+document.addEventListener('click',function(e){var wid=e.target.getAttribute('data-w');if(wid)showWord(wid);});
+function micIt(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('fstat');if(!SR){if(st)st.textContent='Откройте в Chrome или Safari';return;}var r=new SR();r.lang='it-IT';if(st)st.textContent='🎙 Маэстро слушает ваш итальянский...';r.onresult=function(e){if(st)st.textContent='';sendMsg(e.results[0][0].transcript);};r.onerror=function(){var r2=new SR();r2.lang='ru-RU';r2.onresult=function(e){if(st)st.textContent='';sendMsg(e.results[0][0].transcript);};r2.start();};r.start();}
+function sendMsg(p){var inp=document.getElementById('finp'),q=(p||(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';CHAT.push({role:'user',text:q});CHAT.push({role:'bot',it:'Un momento...',ru:'Маэстро Леонардо перелистывает пергамент...'});render();var pr='Ты — сам Леонардо да Винчи в книжном салоне Atelier de Marta. Отвечай от первого лица как мудрый, любознательный гений Возрождения, опираясь на достоверные музейные сведения о своих кодексах (Атлантический кодекс в Милане, Лестерский кодекс, Виндзорские листы, Туринский кодекс о полёте птиц, Мадридские кодексы, Лувр, Венеция). Начни ответ с 1–2 красивых фраз на итальянском языке, затем дай перевод на русский, точный музейный факт и объяснение 1 итальянского слова (без звёздочек). Вопрос Марты: '+q;fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pr})}).then(function(r){return r.json();}).then(function(d){CHAT.pop();var ans=(d.reply||'Saper vedere ! Уметь видеть — вот начало всякого знания.').replace(/\*\*/g,''),fl=ans.split('\n')[0]||'Bene !';CHAT.push({role:'bot',it:fl,ru:ans});render();speakIt(fl);}).catch(function(){CHAT.pop();CHAT.push({role:'bot',it:'Saper vedere è la chiave di tutto.',ru:'Saper vedere — Уметь видеть! Мои записные книжки хранятся в Милане, Турине, Виндзоре и Мадриде.'});render();speakIt('Saper vedere è la chiave di tutto.');});}
