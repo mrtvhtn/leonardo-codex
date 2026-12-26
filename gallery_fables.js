@@ -27,3 +27,29 @@ var PAINTINGS = [
     ru: 'Благословляющая десница и хрустальная сфера, заключающая в себе гармонию всего космоса.',
     secret: 'Музейный факт: В хрустальной державе в левой руке Христа Леонардо с оптической точностью изобразил три крошечных включения, напоминающие воздушные пузырьки в горном хрустале.' }
 ];
+
+var FABLES = [
+  { title: 'Притча о Капле воды и Море (La goccia d’acqua)',
+    it: 'Una piccola goccia d’acqua si lamentava di essere insignificante. Il mare la accolse nel suo seno, e la goccia divenne immensa come l’oceano stesso.',
+    ru: 'Маленькая капля воды жаловалась, что она ничтожна и незаметна. Тогда море приняло её в своё лоно — и капля стала столь же бескрайней, как сам океан.',
+    moral: '' },
+  { title: 'Притча о Кедре и Скромности (Il cedro superbo)',
+    it: 'Un cedro superbo volle essere tagliato per divenire albero di una grande nave, ma la tempesta lo spezzò. Solo ciò che cresce con misura resiste al vento.',
+    ru: 'Гордый кедр пожелал, чтобы его срубили ради мачты огромного корабля, но буря сломала его. Лишь то, что растёт в гармонии и мере, выдерживает любой ветер.',
+    moral: '' },
+  { title: 'Притча о Бабочке и Огне (La farfalla e il lume)',
+    it: 'Attratta dalla luce, la farfalla volò troppo vicino alla fiamma e comprese che la vera luce non brucia, ma illumina il cammino.',
+    ru: 'Привлечённая сиянием, бабочка подлетела слишком близко к пламени и поняла, что истинный свет не обжигает, а озаряет путь.',
+    moral: '' },
+  { title: 'Притча о Каменщике и Своде (La pietra dell’arco)',
+    it: 'Ogni pietra dell’arco sostiene l’altra : se una sola si ritira, tutto il ponte crolla. Così è l’amicizia tra gli spiriti liberi.',
+    ru: 'Каждый камень арки поддерживает соседний: стоит отступить одному — рухнет весь мост. Такова же дружба между свободными душами.',
+    moral: '' }
+];
+
+var MY_MUSIC = [
+  { title: 'Marta Vakhtina — Камень, недовольный уединением (2026)', url: BASE_YM + '45670275' },
+  { title: 'Marta Vakhtina — Лилия и течение реки (2026)', url: BASE_YM + '45610011' },
+  { title: 'Marta Vakhtina — Бумага и чернила (2026)', url: BASE_YM + '45639483' },
+  { title: 'Marta Vakhtina — Снежный ком (2026)', url: BASE_YM + '45640592' }
+];
