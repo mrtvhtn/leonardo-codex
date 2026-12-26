@@ -1,0 +1,41 @@
+var WORDS = {
+  saper: { it: 'Saper vedere', tr: '[сапэ́р вэдэ́рэ]', note: 'Уметь видеть — главный девиз Леонардо! В итальянском все гласные произносятся чётко и открыто, как пишутся.', ex: 'La pittura è una poesia che si vede — Живопись — это поэзия, которую видят.' },
+  acqua: { it: 'L’acqua è il vetturale della natura', tr: '[ля́ккуа э иль вэттура́лэ дэ́лла нату́ра]', note: 'Вода — возница природы. Удвоенная согласная «cc» в слове acqua произносится с лёгкой задержкой и усилением.', ex: 'Nessuna cosa nasce dove non è acqua — Ничто не рождается там, где нет воды.' },
+  volo: { it: 'Spiccare il volo', tr: '[спикка́рэ иль во́ло]', note: 'Взлететь, расправить крылья. В итальянском конечные гласные всегда звучат ясно — не проглатывай «o» в слове volo.', ex: 'Il grande uccello prenderà il primo volo — Великая птица совершит свой первый полёт.' },
+  ombra: { it: 'Luce e ombra (Sfumato)', tr: '[лю́чэ э о́мбра]', note: 'Свет и тень. Сочетание «ce» перед «e» читается как мягкое [чэ]: [лючэ].', ex: 'Senza linee né contorni, a uso di fumo — Без резких линий и контуров, подобно дыму.' },
+  cuore: { it: 'Il moto del cuore', tr: '[иль мо́то дэль куо́рэ]', note: 'Движение сердца. Сочетание «uo» даёт певучий дифтонг [уо].', ex: 'Strumento mirabile trovato dal Sommo Maestro — Дивный инструмент, созданный Высшим Мастером.' },
+  esperienza: { it: 'La sapienza è figliola della sperienza', tr: '[ля сапье́нца э фильо́ла дэ́лла спэрье́нца]', note: 'Мудрость — дочь опыта. Буква «z» здесь даёт звонкий звук [ц], а «gl» перед «i» читается как мягкое [ль].', ex: 'Chi disputa allegando l’autorità non adopra l’ingegno — Кто спорит, ссылаясь лишь на авторитет, не пользуется умом.' }
+};
+
+var CHAPTERS = [
+  { num: 'Foglio I • Лист I', title: 'Искусство видеть и тайна Сфумато',
+    museum: '🏛 Biblioteca Ambrosiana (Милан) • Codex Atlanticus, f. 199v / Лувр (Париж)',
+    words: ['saper', 'ombra'],
+    it: 'Io, Leonardo da Vinci, scrivo da destra a sinistra affinché solo chi sa cercare comprenda. <span class="w" data-w="saper">Saper vedere</span> è il primo dono dell’artista. Quando dipingi un volto, fa’ che <span class="w" data-w="ombra">luce e ombra</span> si fondano senza linee né contorni, a uso di fumo, come nell’ora del crepuscolo.',
+    ru: 'Я, Леонардо да Винчи, пишу справа налево, дабы лишь умеющий искать постиг смысл. Уметь видеть — первый дар художника. Когда пишешь лицо, сделай так, чтобы свет и тень сливались без резких линий и границ, подобно дыму, как в час вечерних сумерек.',
+    museumNote: 'Музейная справка: Леонардо был левшой и вел почти все свои 7 000 страниц записей зеркальным письмом (справа налево). Листы Атлантического кодекса хранятся в Амброзианской библиотеке в Милане с 1637 года.' },
+  { num: 'Foglio II • Лист II', title: 'О полёте птиц и крыльях человека',
+    museum: '🏛 Biblioteca Reale (Турин) • Codice sul volo degli uccelli, f. 18v',
+    words: ['volo'],
+    it: 'L’uccello è uno strumento operante per legge matematica. L’uomo ha in sé abbastanza forza per <span class="w" data-w="volo">spiccare il volo</span> se saprà costruire grandi ali che premano l’aria densa. Dal monte Ceceri prenderà il primo volo il grande uccello, empiendo l’universo di stupore.',
+    ru: 'Птица — это инструмент, действующий по математическому закону. В человеке достаточно силы, чтобы взлететь, если он сумеет построить большие крылья, опирающиеся на плотный воздух. С горы Чечери совершит свой первый полёт великая птица, наполнив Вселенную изумлением.',
+    museumNote: 'Музейная справка: «Кодекс о полёте птиц» (1505 г.) хранится в Королевской библиотеке Турина. Наблюдая за коршунами над холмами Фьезоле близ Флоренции, Леонардо впервые описал принцип парения и центра тяжести.' },
+  { num: 'Foglio III • Лист III', title: 'Вода — живая кровь Земли',
+    museum: '🏛 Codex Leicester (Флоренция / Сиэтл) • Лист 36v',
+    words: ['acqua'],
+    it: 'Osserva il vortice del fiume : <span class="w" data-w="acqua">l’acqua è il vetturale della natura</span>. Come il sangue scorre nelle vene dell’uomo, così l’acqua scorre nelle vene della Terra, portando vita dalle cime dei monti fino al mare infinito.',
+    ru: 'Вглядись в водоворот реки: вода — возница природы. Подобно тому как кровь течёт в жилах человека, так и вода течёт в жилах Земли, неся жизнь от вершин гор до бескрайнего моря.',
+    museumNote: 'Музейная справка: 72-страничный «Лестерский кодекс» (ок. 1506–1510 гг.) написан на льняной бумаге и посвящён движению воды, лунному свету и окаменелостям морских раковин, найденных Леонардо высоко в горах Тосканы.' },
+  { num: 'Foglio IV • Лист IV', title: 'Анатомия сердца и пропорции человека',
+    museum: '🏛 Royal Collection (Виндзорский замок) & Gallerie dell’Accademia (Венеция)',
+    words: ['cuore'],
+    it: 'Ho disegnato l’uomo inscritto nel cerchio e nel quadrato, misura di tutte le cose. E nel silenzio della notte ho studiato <span class="w" data-w="cuore">il moto del cuore</span> : strumento mirabile trovato dal Sommo Maestro, dove ogni valvola si chiude con armonia perfetta.',
+    ru: 'Я начертал человека, вписанного в круг и квадрат — меру всех вещей. А в тишине ночи я изучал движение сердца: дивный инструмент, созданный Высшим Мастером, где каждый клапан смыкается в совершенной гармонии.',
+    museumNote: 'Музейная справка: Знаменитый «Витрувианский человек» хранится в Галерее Академии в Венеции (выставляется редко из-за защиты от света), а более 600 анатомических рисунков сердца и сосудов находятся в Королевской коллекции Виндзорского замка.' },
+  { num: 'Foglio V • Лист V', title: 'Завет об опыте, мудрости и хорошо прожитом дне',
+    museum: '🏛 Biblioteca Nacional de España (Мадрид) • Codices Madrid I & II',
+    words: ['esperienza'],
+    it: 'Ricorda sempre che <span class="w" data-w="esperienza">la sapienza è figliola della sperienza</span>. Non temere gli ostacoli : ogni ostacolo si abbatte con il rigore. E come una giornata ben spesa dà lieto dormire, così una vita ben usata dà lieto morire.',
+    ru: 'Помни всегда, что мудрость — дочь опыта. Не страшись препятствий: любое препятствие сокрушается упорством. И как хорошо прожитый день даёт спокойный сон, так с пользой прожитая жизнь даёт светлый покой.',
+    museumNote: 'Музейная справка: Два «Мадридских кодекса» (около 700 страниц с чертежами часов, подшипников и размышлениями об искусстве) считались утерянными более ста лет и были заново открыты в Национальной библиотеке Испании в Мадриде лишь в 1965 году.' }
+];
