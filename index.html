@@ -77,3 +77,56 @@ var BOOKS=[
     g:{fr:'Philosophie & Harmonie • Édition Helvétique',he:'פילוסופיה והרמוניה • מהדורה שווייצרית',it:'Filosofia & Armonia • Edizione Elvetica',en:'Philosophy & Harmony • Helvetic Edition',ru:'Философия гармонии • Швейцарская тетрадь'},
     d:{fr:'Réflexions multilingues sur la précision, la paix intérieure, les Alpes et la culture européenne du dialogue.',he:'הרהורים רב-לשוניים על דיוק, שלווה פנימית, הרי האלפים ותרבות הדיאלוג האירופית.',it:'Riflessioni multilingue sulla precisione, la pace interiore, le Alpi e la cultura europea del dialogo.',en:'Multilingual reflections on precision, inner peace, the Alps and European culture of dialogue.',ru:'Многоязычные размышления о точности, внутренней тишине, Альпах и европейской культуре диалога.'}}
 ];
+var qBook=new URLSearchParams(window.location.search).get('book');
+var qCard=new URLSearchParams(window.location.search).get('card');
+if(qBook){var found=BOOKS.filter(function(b){return b.id===qBook&&b.ready;})[0];if(found){LOCKED_BOOK=found;}}
+var savedTok=localStorage.getItem('am_guest_key');
+if(savedTok){var sck=checkKey(savedTok);if(sck){UNLOCKED=true;GUEST_LABEL=sck.name;GUEST_SCOPE=sck.scope;}}
+function playHarp(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var notes=[261.63,329.63,392.00,493.88,523.25,659.25,783.99,1046.50];notes.forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(f,ctx.currentTime+i*0.18);g.gain.setValueAtTime(0.001,ctx.currentTime+i*0.18);g.gain.exponentialRampToValueAtTime(0.14,ctx.currentTime+i*0.18+0.04);g.gain.exponentialRampToValueAtTime(0.0008,ctx.currentTime+i*0.18+1.8);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*0.18);o.stop(ctx.currentTime+i*0.18+1.9);});}catch(e){}}
+var HARP_DONE=false;document.addEventListener('pointerdown',function(){if(!HARP_DONE){HARP_DONE=true;playHarp();}},{once:true});
+function makeKey(name,scope){var raw=btoa(unescape(encodeURIComponent(name+'|'+scope)));return 'AM-'+raw+'-'+sig('KEY:'+raw).toUpperCase();}
+function checkKey(tok){if(!tok||tok.indexOf('AM-')!==0)return null;var p=tok.split('-');if(p.length!==3)return null;if(sig('KEY:'+p[1]).toUpperCase()!==p[2])return null;try{var dec=decodeURIComponent(escape(atob(p[1]))).split('|');return {name:dec[0],scope:dec[1]};}catch(e){return null;}}
+function copyLink(b){if(!IS_ADMIN)return;var u=window.location.origin+window.location.pathname+'?book='+b.id;if(navigator.clipboard)navigator.clipboard.writeText(u);alert(UI[LANG].copied+u);}
+function drawCard(d){
+  var C_TXT={
+    fr:{h:'Invitation Privée',s:'dans la bibliothèque fermée des Livres Vivants',to:'Pour : ',ent:'Entrée au Salon :',key:'Clé cryptographique personnelle :',pin:'Code personnel du livre :',mus:'🎵 Accompagnement musical • Marta Vakhtina'},
+    he:{h:'הזמנה אישית',s:'לספרייה הפרטית של הספרים החיים',to:'עבור: ',ent:'כניסה לסלון:',key:'מפתח הצפנה אישי:',pin:'קוד אישי לספר:',mus:'🎵 ליווי מוזיקלי • Marta Vakhtina'},
+    it:{h:'Invito Personale',s:'nella biblioteca privata dei Libri Viventi',to:'Per: ',ent:'Ingresso al Salotto:',key:'Chiave crittografica personale:',pin:'Codice personale del libro:',mus:'🎵 Accompagnamento musicale • Marta Vakhtina'},
+    en:{h:'Personal Invitation',s:'to the private library of Living Books',to:'For: ',ent:'Salon Entrance:',key:'Personal Cryptographic Key:',pin:'Personal Book Code:',mus:'🎵 Musical Accompaniment • Marta Vakhtina'},
+    ru:{h:'Личное приглашение',s:'в закрытую библиотеку живых книг',to:'Для: ',ent:'Вход в Салон:',key:'Именной криптоключ доступа:',pin:'Персональный код книги:',mus:'🎵 Музыкальное сопровождение • Marta Vakhtina'}
+  }[LANG];
+  var bkObj=BOOKS.filter(function(x){return x.id===d.scope;})[0];
+  var bTitle=bkObj?bkObj.t[LANG]:UI[LANG].h1;
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1440;var c=cv.getContext('2d');
+  var gr=c.createRadialGradient(540,360,80,540,720,980);gr.addColorStop(0,'#1e2d45');gr.addColorStop(1,'#090e17');
+  c.fillStyle=gr;c.fillRect(0,0,1080,1440);
+  c.strokeStyle='#c59b48';c.lineWidth=6;c.strokeRect(46,46,988,1348);
+  c.lineWidth=2;c.strokeRect(64,64,952,1312);
+  [[95,95],[985,95],[95,1345],[985,1345]].forEach(function(pt){c.beginPath();c.arc(pt[0],pt[1],26,0,Math.PI*2);c.stroke();c.beginPath();c.arc(pt[0],pt[1],12,0,Math.PI*2);c.stroke();});
+  c.textAlign='center';c.fillStyle='#c59b48';c.font='30px Georgia';c.fillText('✦  ❦  ✦',540,145);
+  c.font='bold 22px Georgia';c.fillText('ATELIER DE MARTA • INVITATION PRIVÉE',540,200);
+  c.fillStyle='#f7d78b';c.font='52px Georgia';c.fillText(C_TXT.h,540,295);
+  c.fillStyle='#d6cbb8';c.font='italic 28px Georgia';c.fillText(C_TXT.s,540,350);
+  c.fillStyle='rgba(212,175,95,0.12)';c.fillRect(140,400,800,110);c.strokeRect(140,400,800,110);
+  c.fillStyle='#f7d78b';c.font='bold 42px Georgia';c.fillText(C_TXT.to+d.name,540,470);
+  c.fillStyle='#dfb868';c.font='27px Georgia';c.fillText(bTitle,540,585);
+  c.fillStyle='#c9b286';c.font='23px Georgia';c.fillText(C_TXT.ent,540,665);
+  c.fillStyle='#ffffff';c.font='24px Georgia';c.fillText(d.url,540,705);
+  c.fillStyle='#c9b286';c.font='23px Georgia';c.fillText(C_TXT.key,540,785);
+  c.fillStyle='#a8e6cf';c.font='bold 22px monospace';c.fillText(d.key,540,830);
+  if(d.pin){c.fillStyle='#c9b286';c.font='23px Georgia';c.fillText(C_TXT.pin,540,910);c.fillStyle='#f7d78b';c.font='bold 44px Georgia';c.fillText(d.pin,540,965);}
+  c.fillStyle='rgba(212,175,95,0.1)';c.fillRect(160,1040,760,120);c.strokeRect(160,1040,760,120);
+  c.fillStyle='#f7d78b';c.font='24px Georgia';c.fillText(C_TXT.mus,540,1092);
+  c.fillStyle='#d6cbb8';c.font='21px Georgia';c.fillText('music.yandex.ru/artist/25651073',540,1132);
+  c.fillStyle='#c59b48';c.font='italic 24px Georgia';c.fillText('© Marta Vakhtina • Bibliothèque Vivante • 2026',540,1290);
+  var a=document.createElement('a');a.download='Invitation_'+d.name+'_'+LANG.toUpperCase()+'.png';a.href=cv.toDataURL('image/png');a.click();
+}
+function render(){var app=document.getElementById('app'),U=UI[LANG];app.textContent='';document.body.dir=(LANG==='he'?'rtl':'ltr');
+if(ACTIVE){var rd=el('div','reader'),rb=el('div','rbar');rb.appendChild(el('span','','📖 '+ACTIVE.t[LANG],'color:#f7d78b;font-size:13.5px'));if(!qBook){var bk=el('button','pill',U.back);bk.onclick=function(){ACTIVE=null;render();};rb.appendChild(bk);}rd.appendChild(rb);var ifr=document.createElement('iframe');ifr.src=ACTIVE.url;rd.appendChild(ifr);app.appendChild(rd);return;}
+var top=el('div','top');top.appendChild(el('span','','ATELIER DE MARTA • INVITATION PRIVÉE','font-size:12px;color:#c59b48;letter-spacing:1.4px'));
+var sw=el('div','','','display:flex;gap:5px;flex-wrap:wrap;align-items:center');
+[['fr','FR'],['he','HE • עברית'],['it','IT'],['en','EN'],['ru','RU']].forEach(function(item){var b=el('button','pill'+(LANG===item[0]?' on':''),item[1]);b.onclick=function(){LANG=item[0];render();};sw.appendChild(b);});
+if(UNLOCKED){var lo=el('button','pill','✕','padding:4px 9px;opacity:.7');lo.onclick=function(){localStorage.removeItem('am_guest_key');UNLOCKED=false;IS_ADMIN=false;GUEST_LABEL='';GUEST_SCOPE='ALL';render();};sw.appendChild(lo);}
+top.appendChild(sw);app.appendChild(top);
+if(qCard){try{var cd=JSON.parse(decodeURIComponent(escape(atob(qCard))));var g=el('div','gate','','border:2px double #c59b48;padding:30px 24px;background:radial-gradient(circle at top,#1e2d45,#090e17)');g.appendChild(el('div','','✦ ❦ ✦','color:#c59b48;font-size:20px;margin-bottom:8px'));g.appendChild(el('div','crest','ATELIER DE MARTA • INVITATION PRIVÉE'));g.appendChild(el('h1','',cd.n,'font-size:28px;margin:10px 0'));g.appendChild(el('p','',cd.b,'font-size:15px;color:#dfb868;margin-bottom:14px'));var hb=el('button','pill','🎵 Harpe • Арфа');hb.onclick=playHarp;g.appendChild(hb);var eb=el('div','','','margin-top:18px');var go=el('button','btn',U.enter);go.onclick=function(){playHarp();window.history.replaceState({},'',window.location.pathname);qCard=null;render();};eb.appendChild(go);g.appendChild(eb);app.appendChild(g);return;}catch(e){}}
+if(LOCKED_BOOK){var g=el('div','gate','','border:2px double #c59b48;padding:28px 22px');g.appendChild(el('div','','✦ ❦ ✦','color:#c59b48;font-size:16px;margin-bottom:6px'));g.appendChild(el('div','crest',U.bookPinSub));g.appendChild(el('h1','',LOCKED_BOOK.t[LANG],'font-size:22px'));g.appendChild(el('p','',U.bookPinTxt,'font-size:14px;color:#d6cbb8;line-height:1.6'));var fm=el('form','','','margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap');fm.onsubmit=function(e){e.preventDefault();var v=document.getElementById('bpin').value.trim();var h=sig(v);if(h===LOCKED_BOOK.ph||h===MASTER_H){playHarp();ACTIVE=LOCKED_BOOK;LOCKED_BOOK=null;render();}else{document.getElementById('berr').textContent=U.bookPinErr;}};var ip=el('input');ip.id='bpin';ip.type='password';ip.inputMode='numeric';ip.maxLength=10;ip.placeholder='••••';ip.style.cssText='width:150px;padding:10px 14px;border-radius:14px;border:1px solid #c59b48;background:#090e17;color:#f7d78b;font-family:Georgia,serif;font-size:18px;text-align:center;letter-spacing:4px';var bt=el('button','btn',U.open);bt.type='submit';fm.appendChild(ip);fm.appendChild(bt);g.appendChild(fm);var er=el('div','','','color:#f87171;font-size:12.5px;margin-top:8px');er.id='berr';g.appendChild(er);if(!qBook){var cb=el('div','','','margin-top:14px');var bkb=el('button','pill',U.back);bkb.onclick=function(){LOCKED_BOOK=null;render();};cb.appendChild(bkb);g.appendChild(cb);}app.appendChild(g);return;}
